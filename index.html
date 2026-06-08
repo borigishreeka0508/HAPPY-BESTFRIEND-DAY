@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy National Best Friend Day! ❤️</title>
+    <!-- Tailwind CSS for modern responsive utility design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPink: '#ff7597',
+                        brandPurple: '#8e44ad',
+                        brandLavender: '#d6a2e8',
+                        brandGold: '#f1c40f',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Animations and Styling */
+        body {
+            background: radial-gradient(circle at 50% 50%, #150d2a 0%, #070314 100%);
+            overflow-x: hidden;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Ambient glowing background blobs */
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-glow 15s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.2) translate(5%, 10%); }
+            100% { transform: scale(0.9) translate(-5%, -5%); }
+        }
+
+        /* Glassmorphism elements */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 117, 151, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 117, 151, 0.15);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070314;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff7597;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e05c7d;
+        }
+
+        /* Glowing text & borders */
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 117, 151, 0.6);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.6);
+        }
+        .border-glow:hover {
+            box-shadow: 0 0 20px rgba(142, 68, 173, 0.5);
+        }
+
+        /* Typing animation helper */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Float elements */
+        .float-animation {
+            animation: floatUpDown 6s ease-in-out infinite;
+        }
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Heartbeat */
+        .heartbeat {
+            animation: beat 1.2s infinite alternate;
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Stars/Firefly generation */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Hide Scrollbar during intro */
+        .no-scroll {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="no-scroll text-gray-100 select-none antialiased">
+
+    <!-- Ambient glowing backgrounds -->
+    <div class="glow-blob w-[40vw] h-[40vw] bg-brandPink top-10 left-10"></div>
+    <div class="glow-blob w-[45vw] h-[45vw] bg-brandPurple top-[120vh] right-10"></div>
+    <div class="glow-blob w-[35vw] h-[35vw] bg-blue-500 top-[220vh] left-1/4"></div>
+    <div class="glow-blob w-[40vw] h-[40vw] bg-purple-900 bottom-20 right-1/4"></div>
+
+    <!-- CANVAS BACKGROUND (Stars, floating hearts, sparkles, mouse trails, fireworks & confetti) -->
+    <canvas id="effects-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- FLOATING AUDIO CONTROLLER & CONTROL PANEL -->
+    <div id="control-panel" class="fixed top-4 right-4 z-40 transition-all duration-500 transform translate-y-[-100px] opacity-0">
+        <div class="glass-panel px-4 py-2 rounded-full flex items-center space-x-3 text-sm">
+            <!-- Music status -->
+            <button id="music-btn" class="flex items-center space-x-2 focus:outline-none hover:text-brandPink transition-colors">
+                <span id="music-icon" class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandPink opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-brandPink"></span>
+                </span>
+                <span id="music-text" class="font-semibold text-xs tracking-wider uppercase">Magic Music: Off</span>
+            </button>
+            <div class="h-4 w-[1px] bg-white/20"></div>
+            <!-- Sparkle burst button -->
+            <button id="sparkle-burst" class="hover:text-brandGold transition-colors focus:outline-none" title="Shower of Sparkles">
+                ✨ Burst Joy
+            </button>
+        </div>
+    </div>
+
+    <!-- SOUND INSTRUCTIONS NOTIFICATION -->
+    <div id="audio-toast" class="fixed bottom-4 left-4 z-40 glass-panel px-4 py-3 rounded-xl flex items-center space-x-3 text-xs text-white/80 max-w-sm pointer-events-none transition-all duration-500 transform translate-y-[150px] opacity-0">
+        <span class="text-lg">🎵</span>
+        <p>This experience generates sound/music. Click anywhere to activate the audio track.</p>
+    </div>
+
+    <!-- 1. SPLASH SCREEN (OPENING EXPERIENCE) -->
+    <section id="splash-screen" class="fixed inset-0 bg-[#070314] z-50 flex flex-col justify-center items-center px-4 transition-all duration-[1500ms]">
+        <!-- Stars overlay inside splash -->
+        <div id="splash-stars" class="absolute inset-0 pointer-events-none"></div>
+
+        <div class="text-center max-w-2xl relative z-10 space-y-8">
+            <!-- Central icon -->
+            <div class="inline-block relative">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-r from-brandPink to-brandPurple opacity-75 blur-md animate-pulse"></div>
+                <div class="relative bg-[#070314] rounded-full p-6 border border-white/10 heartbeat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-brandPink" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Typing header text -->
+            <div class="h-16 flex items-center justify-center">
+                <h1 id="splash-title" class="text-xl md:text-3xl font-bold tracking-wide text-white/95 typing-cursor text-glow"></h1>
+            </div>
+
+            <!-- Customized Modern Loader -->
+            <div id="loader-container" class="w-64 h-1.5 bg-white/10 rounded-full mx-auto overflow-hidden relative border border-white/5 shadow-inner">
+                <div id="loader-bar" class="h-full bg-gradient-to-r from-brandPink via-brandPurple to-blue-500 w-0 transition-all duration-[4000ms] cubic-bezier(0.1, 0.8, 0.2, 1)"></div>
+            </div>
+
+            <!-- Trigger Button -->
+            <div id="begin-container" class="opacity-0 transition-all duration-1000 transform scale-90 translate-y-4 pointer-events-none">
+                <button id="begin-btn" class="glass-panel px-8 py-4 rounded-full font-bold text-lg text-white hover:text-brandPink hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_30px_rgba(255,117,151,0.2)] hover:shadow-[0_0_40px_rgba(255,117,151,0.5)] border border-brandPink/30">
+                    Click To Begin The Journey ✨
+                </button>
+                <p class="text-xs text-white/50 mt-3 italic">Turns on beautiful atmospheric melody</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN WEBSITE CONTENT CONTAINER (Initially invisible/blurred until begin click) -->
+    <main id="main-content" class="relative z-20 min-h-screen opacity-0 blur-md transition-all duration-[2000ms]">
+        
+        <!-- 2. HERO SECTION -->
+        <section id="hero-section" class="min-h-screen flex flex-col justify-center items-center text-center px-4 md:px-8 relative pt-20">
+            <div class="max-w-4xl space-y-8 glass-panel p-8 md:p-16 rounded-3xl border border-white/5 relative overflow-hidden">
+                <!-- Golden Highlight Top Tag -->
+                <span class="inline-block px-4 py-1.5 rounded-full bg-brandPink/10 border border-brandPink/30 text-xs md:text-sm font-semibold tracking-widest text-brandPink uppercase animate-pulse">
+                    National Best Friend Day • Celebrating You
+                </span>
+
+                <!-- Animated Title -->
+                <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-tight font-serif text-transparent bg-clip-text bg-gradient-to-r from-white via-brandPink to-brandLavender text-glow">
+                    Happy National<br class="hidden md:inline"> Best Friend Day ❤️
+                </h1>
+
+                <!-- Soft Emotional Subheading -->
+                <p class="text-base md:text-xl text-gray-300 max-w-2xl mx-auto font-light leading-relaxed">
+                    Some people enter our lives and make everything brighter. <span class="text-brandPink font-normal">You</span> are one of those rare, beautiful souls. Thank you for simply being you.
+                </p>
+
+                <!-- Glowing CTA button -->
+                <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <button onclick="scrollToSection('special-section')" class="px-8 py-4 bg-gradient-to-r from-brandPink to-brandPurple rounded-full text-sm md:text-base font-bold text-white shadow-lg hover:shadow-[0_0_30px_rgba(255,117,151,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 w-full sm:w-auto">
+                        Begin The Friendship Journey ➔
+                    </button>
+                    <button id="gift-spark-btn" class="glass-panel px-8 py-4 rounded-full text-sm md:text-base font-medium text-white hover:bg-white/10 transition-all duration-300 w-full sm:w-auto border border-white/10">
+                        Launch Sparks ✨
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-1 opacity-80 animate-bounce cursor-pointer" onclick="scrollToSection('special-section')">
+                <span class="text-xs tracking-wider uppercase text-white/40">Scroll Down</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brandPink" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </section>
+
+
+        <!-- 3. WHY YOU ARE SPECIAL SECTION -->
+        <section id="special-section" class="py-24 px-4 md:px-8 max-w-7xl mx-auto scroll-mt-10">
+            <div class="text-center space-y-4 mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold font-serif text-white/95">Why You Are So Special</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-brandPink to-brandPurple mx-auto rounded-full"></div>
+                <p class="text-sm md:text-base text-white/60 max-w-xl mx-auto">
+                    The little things, the big highlights, and all the rare virtues that make you an extraordinary human being.
+                </p>
+            </div>
+
+            <!-- Interactive Glassmorphic Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6" data-tilt>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandPink/20 flex items-center justify-center text-2xl text-brandPink mb-6 border border-brandPink/30">
+                            ❤️
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white/95">Kind Heart</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">
+                            Your endless warmth, sweet empathy, and the unconditional love you emit can disarm any pain. You always think of others first.
+                        </p>
+                    </div>
+                    <div class="text-xs font-semibold text-brandPink tracking-wider uppercase pt-4 border-t border-white/5">
+                        Pure & Golden
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6" data-tilt>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandPurple/20 flex items-center justify-center text-2xl text-brandPurple mb-6 border border-brandPurple/30">
+                            🤗
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white/95">Supportive Nature</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">
+                            A solid anchor in times of difficulty, you have been there to encourage, console, and pick me up whenever the world gets heavy.
+                        </p>
+                    </div>
+                    <div class="text-xs font-semibold text-brandPurple tracking-wider uppercase pt-4 border-t border-white/5">
+                        My Safe Haven
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6" data-tilt>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-2xl text-blue-400 mb-6 border border-blue-500/30">
+                            🤝
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white/95">Trustworthy Friend</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">
+                            A loyal companion in whom I can confide anything, without fear of judgment. Your honesty is a glowing rare compass in this complex world.
+                        </p>
+                    </div>
+                    <div class="text-xs font-semibold text-blue-400 tracking-wider uppercase pt-4 border-t border-white/5">
+                        True & Loyal
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6" data-tilt>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-brandGold/20 flex items-center justify-center text-2xl text-brandGold mb-6 border border-brandGold/30">
+                            ✨
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white/95">Positive Energy</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">
+                            You carry an infectious joy that instantly lights up the entire room. A minute spent talking to you changes my outlook on the worst of days.
+                        </p>
+                    </div>
+                    <div class="text-xs font-semibold text-brandGold tracking-wider uppercase pt-4 border-t border-white/5">
+                        A Radiant Beam
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6" data-tilt>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-2xl text-emerald-400 mb-6 border border-emerald-500/30">
+                            🌟
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white/95">Amazing Personality</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">
+                            Your fantastic humor, intelligence, uniqueness, and playful quirks make every small event an unforgettable, exciting adventure.
+                        </p>
+                    </div>
+                    <div class="text-xs font-semibold text-emerald-400 tracking-wider uppercase pt-4 border-t border-white/5">
+                        One in a Billion
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6" data-tilt>
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center text-2xl text-orange-400 mb-6 border border-orange-500/30">
+                            💪
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white/95">Endless Encouragement</h3>
+                        <p class="text-sm text-white/70 leading-relaxed">
+                            Believing in my potential even when I'm blind to it. Your validation inspires me to chase my biggest goals and wildest horizons.
+                        </p>
+                    </div>
+                    <div class="text-xs font-semibold text-orange-400 tracking-wider uppercase pt-4 border-t border-white/5">
+                        My Biggest Cheerleader
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 4. FRIENDSHIP STATISTICS SECTION -->
+        <section class="py-24 px-4 md:px-8 bg-black/30 border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center space-y-4 mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold font-serif text-white/95">Our Friendship Stats</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-brandPurple to-blue-500 mx-auto rounded-full"></div>
+                    <p class="text-sm md:text-base text-white/60">
+                        The metrics of our bond, quantified with love.
+                    </p>
+                </div>
+
+                <!-- Stats counters -->
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Stat 1 -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl text-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-brandPink/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                        <div class="relative z-10">
+                            <span class="block text-3xl md:text-5xl font-extrabold text-brandPink text-glow mb-2" id="stat-reasons" data-target="1000">0</span>
+                            <span class="block text-xs md:text-sm text-white/50 uppercase tracking-widest font-semibold">Reasons You're Amazing ❤️</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2 -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl text-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-brandPurple/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                        <div class="relative z-10">
+                            <span class="block text-3xl md:text-5xl font-extrabold text-brandPurple text-glow mb-2" id="stat-laughs" data-target="9999">0</span>
+                            <span class="block text-xs md:text-sm text-white/50 uppercase tracking-widest font-semibold">Shared Laughs 😂</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl text-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-blue-500/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                        <div class="relative z-10">
+                            <span class="block text-3xl md:text-5xl font-extrabold text-blue-400 text-glow mb-2" id="stat-convos" data-target="4500">0</span>
+                            <span class="block text-xs md:text-sm text-white/50 uppercase tracking-widest font-semibold">Long Conversations ☕</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 4 -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl text-center relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-brandGold/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                        <div class="relative z-10">
+                            <span class="block text-3xl md:text-5xl font-extrabold text-brandGold text-glow-gold mb-2" id="stat-memories" data-target="880">0</span>
+                            <span class="block text-xs md:text-sm text-white/50 uppercase tracking-widest font-semibold">Happy Memories ✨</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 5 -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl text-center relative overflow-hidden group col-span-1">
+                        <div class="absolute inset-0 bg-emerald-500/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                        <div class="relative z-10">
+                            <span class="block text-3xl md:text-5xl font-extrabold text-emerald-400 text-glow mb-2" id="stat-trust" data-target="100">0</span>
+                            <span class="block text-xs md:text-sm text-white/50 uppercase tracking-widest font-semibold">Trust Level 🤝</span>
+                        </div>
+                    </div>
+
+                    <!-- Stat 6 -->
+                    <div class="glass-panel p-6 md:p-8 rounded-2xl text-center relative overflow-hidden group col-span-1">
+                        <div class="absolute inset-0 bg-orange-500/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                        <div class="relative z-10">
+                            <span class="block text-3xl md:text-5xl font-extrabold text-orange-400 text-glow mb-2" id="stat-forever">Forever</span>
+                            <span class="block text-xs md:text-sm text-white/50 uppercase tracking-widest font-semibold">Best Friend Status ❤️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. FRIENDSHIP PROMISE SECTION -->
+        <section class="py-24 px-4 md:px-8 max-w-4xl mx-auto">
+            <div class="glass-panel p-8 md:p-16 rounded-3xl relative border border-white/10 overflow-hidden shadow-2xl">
+                <!-- Glowing corner borders -->
+                <div class="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-brandPink rounded-tl-3xl"></div>
+                <div class="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-brandPurple rounded-br-3xl"></div>
+
+                <div class="text-center space-y-6 relative z-10">
+                    <span class="text-3xl">📜</span>
+                    <h2 class="text-2xl md:text-4xl font-serif font-bold text-white/95">My Promise To You</h2>
+                    <div class="w-16 h-[2px] bg-brandPink mx-auto"></div>
+
+                    <!-- Sequential typed list (triggered on scroll) -->
+                    <div class="space-y-4 md:space-y-6 text-left max-w-xl mx-auto pt-6 text-sm md:text-lg text-white/80">
+                        <div id="promise-line-1" class="opacity-0 transition-all duration-1000 transform translate-x-[-20px] flex items-start space-x-3">
+                            <span class="text-brandPink">💖</span>
+                            <p>I will always be there to support you through all of life's complex seasons.</p>
+                        </div>
+                        <div id="promise-line-2" class="opacity-0 transition-all duration-1000 transform translate-x-[-20px] flex items-start space-x-3">
+                            <span class="text-brandPink">💖</span>
+                            <p>I will always appreciate and recognize the beautiful light you bring to my life.</p>
+                        </div>
+                        <div id="promise-line-3" class="opacity-0 transition-all duration-1000 transform translate-x-[-20px] flex items-start space-x-3">
+                            <span class="text-brandPink">💖</span>
+                            <p>I will always respect your thoughts, boundaries, and celebrate your growth.</p>
+                        </div>
+                        <div id="promise-line-4" class="opacity-0 transition-all duration-1000 transform translate-x-[-20px] flex items-start space-x-3">
+                            <span class="text-brandPink">💖</span>
+                            <p>I will always remain endlessly grateful to the universe for our friendship.</p>
+                        </div>
+                        <div id="promise-line-5" class="opacity-0 transition-all duration-1000 transform translate-x-[-20px] flex items-start space-x-3 font-semibold text-white">
+                            <span class="text-brandGold">⭐</span>
+                            <p>No matter where our separate life stories take us, our precious friendship is forever.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 6. FLOATING WISHES GARDEN -->
+        <section class="py-16 px-4 md:px-8 relative overflow-hidden bg-gradient-to-b from-transparent to-black/30">
+            <div class="text-center space-y-4 mb-10">
+                <h2 class="text-2xl md:text-4xl font-bold font-serif text-white/95">Wishes Floating in the Air</h2>
+                <p class="text-xs md:text-sm text-white/50">My highest aspirations and positive manifestations for your path.</p>
+            </div>
+
+            <!-- Wishes drifting container -->
+            <div class="relative w-full h-40 overflow-hidden flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+                <span class="wish-pill inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-panel text-white/90 text-sm border-brandPink/20 animate-pulse">
+                    <span>😊</span> <span>Endless Smiles</span>
+                </span>
+                <span class="wish-pill inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-panel text-white/90 text-sm border-brandPurple/20">
+                    <span>🚀</span> <span>Infinite Success</span>
+                </span>
+                <span class="wish-pill inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-panel text-white/90 text-sm border-blue-500/20">
+                    <span>🍀</span> <span>Good Health</span>
+                </span>
+                <span class="wish-pill inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-panel text-white/90 text-sm border-brandGold/20 animate-pulse">
+                    <span>💖</span> <span>True Happiness</span>
+                </span>
+                <span class="wish-pill inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-panel text-white/90 text-sm border-emerald-500/20">
+                    <span>✨</span> <span>Dreams Come True</span>
+                </span>
+                <span class="wish-pill inline-flex items-center space-x-2 px-5 py-2.5 rounded-full glass-panel text-white/90 text-sm border-orange-500/20">
+                    <span>📸</span> <span>Beautiful Memories</span>
+                </span>
+            </div>
+        </section>
+
+
+        <!-- Scroll to Finale trigger -->
+        <div class="py-24 text-center">
+            <p class="text-white/40 text-sm tracking-wider uppercase mb-3">Your Journey Ends with one more surprise...</p>
+            <div class="inline-block h-12 w-[1px] bg-gradient-to-b from-brandPink to-transparent mx-auto"></div>
+        </div>
+
+        <!-- 7. THE GRAND FINALE SURPRISE (SCROLL TRIGGER AREA) -->
+        <section id="finale-trigger-zone" class="h-64 flex items-center justify-center relative z-20">
+            <div class="text-center space-y-4">
+                <div class="relative inline-block">
+                    <div class="absolute -inset-1 rounded-full bg-brandPink opacity-50 blur"></div>
+                    <button id="finale-manual-trigger" class="relative glass-panel px-10 py-5 rounded-full font-extrabold text-xl text-white hover:text-brandPink hover:scale-115 active:scale-95 transition-all duration-300 border border-brandPink/30 shadow-[0_0_50px_rgba(255,117,151,0.3)]">
+                        Unveil the Grand Surprise 🎁
+                    </button>
+                </div>
+                <p class="text-xs text-white/40">Step into the final chamber of our digital celebration</p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-12 border-t border-white/5 text-center text-xs text-white/40">
+            <p class="mb-2">Made with ❤️ for my absolute best friend in the world.</p>
+            <p>© 2026 National Best Friend Day Celebration. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+
+    <!-- THE CINEMATIC FINALE SCREEN (Triggered by Scroll/Click) -->
+    <section id="finale-screen" class="fixed inset-0 bg-black/95 z-50 flex flex-col justify-center items-center text-center px-4 md:px-8 hidden opacity-0 transition-opacity duration-[2000ms]">
+        <!-- Fullscreen interactive effects area -->
+        <div class="absolute inset-0 pointer-events-none z-10" id="finale-particles"></div>
+
+        <div class="max-w-3xl space-y-8 relative z-20">
+            <!-- Interlocking glowing hearts SVG -->
+            <div class="flex justify-center space-x-[-15px] heartbeat">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-brandPink text-glow" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-brandPurple text-glow mt-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <!-- Dynamic Messages display -->
+            <div class="h-48 md:h-60 flex items-center justify-center">
+                <p id="finale-text" class="text-2xl md:text-4xl font-serif italic text-white/95 leading-relaxed tracking-wide text-glow font-light"></p>
+            </div>
+
+            <!-- Ultimate Reveal Details -->
+            <div id="final-reveal-block" class="space-y-6 opacity-0 transition-all duration-[2000ms] transform scale-90 translate-y-6">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-brandPink via-brandGold to-brandLavender text-glow">
+                    ❤️ Happy National Best Friend Day ❤️
+                </h1>
+                <p class="text-lg md:text-2xl text-brandGold font-semibold tracking-widest uppercase">
+                    Forever Grateful For You
+                </p>
+
+                <div class="pt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+                    <button id="replay-btn" class="px-8 py-3.5 glass-panel text-white hover:text-brandPink rounded-full text-sm font-semibold tracking-wider hover:scale-105 active:scale-95 transition-all duration-300 border border-white/10 hover:border-brandPink/30 shadow-lg">
+                        🔄 Relive the Magic
+                    </button>
+                    <button id="back-to-main-btn" class="px-8 py-3.5 glass-panel text-white/80 hover:text-brandPink rounded-full text-sm font-semibold tracking-wider hover:scale-105 active:scale-95 transition-all duration-300 border border-white/10 hover:border-brandPink/30 shadow-lg">
+                        ⬅️ Back to Main Page
+                    </button>
+                    <button id="finale-burst-joy" class="px-8 py-3.5 bg-gradient-to-r from-brandPink to-brandPurple text-white rounded-full text-sm font-semibold tracking-wider hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_20px_rgba(255,117,151,0.3)]">
+                        💥 Explode More Joy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOM AUDIO CONTEXT ENGINE (Procedural Ambient Sound Synth) -->
+    <script>
+        // Utilizing Web Audio API for highly responsive, emotional, ambient synth chords and twinkling sparkles.
+        // This makes sure music ALWAYS loads instantly and avoids broken external asset links!
+        class FriendshipMusic {
+            constructor() {
+                this.ctx = null;
+                this.playing = false;
+                this.scheduler = null;
+                this.chordIndex = 0;
+                
+                // Classic emotional chord progressions (Cmaj9 - G6 - Am9 - Fmaj9) transpose to soft C major
+                this.chords = [
+                    [48, 52, 55, 59, 62], // C3, E3, G3, B3, D4 (Cmaj9)
+                    [43, 50, 55, 59, 62], // G2, D3, G3, B3, D4 (G)
+                    [45, 48, 52, 55, 59], // A2, C3, E3, G3, B3 (Am9)
+                    [41, 48, 53, 57, 60]  // F2, C3, F3, A3, C4 (Fmaj7)
+                ];
+
+                this.melodyNotes = [60, 62, 64, 67, 69, 71, 72, 74, 76, 79]; // C Pentatonic + Major Scale
+                this.tempo = 4000; // time per chord in ms
+            }
+
+            init() {
+                if (this.ctx) return;
+                this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Main Limiter & Compressor to avoid clipping
+                this.limiter = this.ctx.createDynamicsCompressor();
+                this.limiter.threshold.setValueAtTime(-10, this.ctx.currentTime);
+                this.limiter.knee.setValueAtTime(10, this.ctx.currentTime);
+                this.limiter.ratio.setValueAtTime(12, this.ctx.currentTime);
+                this.limiter.attack.setValueAtTime(0.003, this.ctx.currentTime);
+                this.limiter.release.setValueAtTime(0.25, this.ctx.currentTime);
+
+                // Delay / Echo Unit for beautiful spacious feel
+                this.delayNode = this.ctx.createDelay();
+                this.delayFeedback = this.ctx.createGain();
+                this.delayNode.delayTime.setValueAtTime(0.6, this.ctx.currentTime);
+                this.delayFeedback.gain.setValueAtTime(0.4, this.ctx.currentTime);
+
+                this.delayNode.connect(this.delayFeedback);
+                this.delayFeedback.connect(this.delayNode);
+
+                // Connections
+                this.delayNode.connect(this.limiter);
+                this.limiter.connect(this.ctx.destination);
+            }
+
+            mToF(midi) {
+                return 440 * Math.pow(2, (midi - 69) / 12);
+            }
+
+            playChordNote(midi, time, duration, volume) {
+                if (!this.ctx) return;
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                // Gentle bell/glass synth sound (Sine + Triangle blend)
+                osc.type = Math.random() > 0.5 ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(this.mToF(midi), time);
+
+                // Gentle lowpass filter for warmth
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(1200, time);
+                filter.frequency.exponentialRampToValueAtTime(300, time + duration);
+
+                gain.gain.setValueAtTime(0, time);
+                gain.gain.linearRampToValueAtTime(volume, time + 0.5); // Warm attack
+                gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                
+                // Route dry signal to compressor & wet signal to delay
+                gain.connect(this.limiter);
+                gain.connect(this.delayNode);
+
+                osc.start(time);
+                osc.stop(time + duration + 0.1);
+            }
+
+            playSparkleNote(midi, volume = 0.05) {
+                if (!this.ctx || !this.playing) return;
+                const time = this.ctx.currentTime;
+                
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(this.mToF(midi), time);
+
+                // Highpass/Lowpass filter for shiny sparkle texture
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(2500, time);
+                filter.Q.setValueAtTime(4, time);
+
+                gain.gain.setValueAtTime(0, time);
+                gain.gain.linearRampToValueAtTime(volume, time + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, time + 1.2);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.limiter);
+                gain.connect(this.delayNode);
+
+                osc.start(time);
+                osc.stop(time + 1.3);
+            }
+
+            // High-pitched crystal melody triggered randomly
+            sparkleBurst() {
+                if (!this.ctx) return;
+                const scale = [72, 74, 76, 79, 81, 84, 86, 88, 91];
+                let delay = 0;
+                for (let i = 0; i < 6; i++) {
+                    const note = scale[Math.floor(Math.random() * scale.length)];
+                    setTimeout(() => {
+                        this.playSparkleNote(note, 0.08);
+                    }, delay);
+                    delay += 100 + Math.random() * 150;
+                }
+            }
+
+            tick() {
+                if (!this.playing) return;
+                
+                const now = this.ctx.currentTime;
+                const chord = this.chords[this.chordIndex];
+                
+                // Play chord
+                chord.forEach((midi, i) => {
+                    // Stagger chord arrivals for organic arpeggio feeling
+                    const stagger = i * 0.12;
+                    this.playChordNote(midi, now + stagger, 3.5, 0.08);
+                });
+
+                // Random soft high melodies inside chord context
+                const totalMelodies = 3 + Math.floor(Math.random() * 3);
+                for (let j = 0; j < totalMelodies; j++) {
+                    const melodyNote = this.melodyNotes[Math.floor(Math.random() * this.melodyNotes.length)];
+                    const timeOffset = Math.random() * 3.0;
+                    this.playChordNote(melodyNote + 12, now + timeOffset, 1.8, 0.03);
+                }
+
+                // Advance to next chord loop
+                this.chordIndex = (this.chordIndex + 1) % this.chords.length;
+                this.scheduler = setTimeout(() => this.tick(), this.tempo);
+            }
+
+            start() {
+                this.init();
+                if (this.playing) return;
+                this.playing = true;
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                this.tick();
+            }
+
+            stop() {
+                this.playing = false;
+                clearTimeout(this.scheduler);
+            }
+        }
+
+        const music = new FriendshipMusic();
+    </script>
+
+
+    <!-- PARTICLE EFFECTS & INTERACTION ENGINE -->
+    <script>
+        const canvas = document.getElementById('effects-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        const resizeCanvas = () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Global animation arrays
+        const stars = [];
+        const particles = [];
+        const wishes = [];
+        let mouseX = -9999;
+        let mouseY = -9999;
+        let lastMouseX = -9999;
+        let lastMouseY = -9999;
+        let triggerFinaleEffects = false;
+
+        // Populate drifting stars/fireflies
+        for (let i = 0; i < 45; i++) {
+            stars.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                size: Math.random() * 2 + 0.5,
+                opacity: Math.random(),
+                speed: Math.random() * 0.02 + 0.01,
+                direction: Math.random() * Math.PI * 2
+            });
+        }
+
+        // Handle particle classes
+        class Particle {
+            constructor(x, y, type = 'star', color = null) {
+                this.x = x;
+                this.y = y;
+                this.type = type; // 'star', 'heart', 'sparkle', 'confetti', 'firework'
+                this.size = Math.random() * 6 + 2;
+                this.speedX = Math.random() * 4 - 2;
+                this.speedY = Math.random() * 4 - 2;
+                this.gravity = 0;
+                this.color = color || `hsla(${Math.random() * 360}, 85%, 75%, 0.8)`;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.005;
+                this.rotation = Math.random() * 360;
+                this.rotSpeed = Math.random() * 4 - 2;
+                this.pulse = Math.random();
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += this.gravity;
+                this.alpha -= this.decay;
+                this.rotation += this.rotSpeed;
+                this.pulse += 0.02;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+
+                if (this.type === 'heart') {
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    // Draw a simple heart shape
+                    ctx.bezierCurveTo(-this.size/2, -this.size/2, -this.size, 0, 0, this.size);
+                    ctx.bezierCurveTo(this.size, 0, this.size/2, -this.size/2, 0, 0);
+                    ctx.fill();
+                } else if (this.type === 'sparkle') {
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    // Draw a 4-point sparkle star
+                    ctx.moveTo(0, -this.size);
+                    ctx.lineTo(0, this.size);
+                    ctx.moveTo(-this.size, 0);
+                    ctx.lineTo(this.size, 0);
+                    ctx.stroke();
+                } else if (this.type === 'confetti') {
+                    ctx.fillStyle = this.color;
+                    // Draw a little rotating rectangle
+                    ctx.fillRect(-this.size/2, -this.size/4, this.size, this.size/2);
+                } else {
+                    // Twinkling circle star
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Capture Mouse Motions to trigger dynamic trails
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            const dist = Math.hypot(mouseX - lastMouseX, mouseY - lastMouseY);
+            if (dist > 15) {
+                // Generate trail particle
+                const isHeart = Math.random() > 0.7;
+                particles.push(new Particle(
+                    mouseX, 
+                    mouseY, 
+                    isHeart ? 'heart' : 'sparkle',
+                    isHeart ? `hsla(${340 + Math.random() * 30}, 90%, 75%, 0.9)` : `hsla(${40 + Math.random() * 200}, 90%, 80%, 0.9)`
+                ));
+                lastMouseX = mouseX;
+                lastMouseY = mouseY;
+            }
+        });
+
+        // Trigger firework explode function
+        function triggerFirework(originX, originY) {
+            const hue = Math.random() * 360;
+            const particleCount = 45 + Math.floor(Math.random() * 30);
+            
+            // Web Audio link to explosion
+            if (music.ctx) {
+                music.playChordNote(36 + Math.floor(Math.random() * 20), music.ctx.currentTime, 0.4, 0.05);
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const force = Math.random() * 7 + 3;
+                const p = new Particle(originX, originY, Math.random() > 0.4 ? 'sparkle' : 'heart');
+                p.speedX = Math.cos(angle) * force;
+                p.speedY = Math.sin(angle) * force;
+                p.gravity = 0.06;
+                p.decay = 0.012 + Math.random() * 0.015;
+                p.color = `hsla(${hue + (Math.random() * 40 - 20)}, 95%, 75%, 1)`;
+                p.size = Math.random() * 7 + 4;
+                particles.push(p);
+            }
+        }
+
+        // Spawn a periodic floating heart from the bottom of the screen
+        function spawnBottomHeart() {
+            const x = Math.random() * window.innerWidth;
+            const p = new Particle(x, window.innerHeight + 20, 'heart', `hsla(${340 + Math.random() * 30}, 90%, 75%, 0.8)`);
+            p.speedX = Math.random() * 1.5 - 0.75;
+            p.speedY = -Math.random() * 2 - 1.5;
+            p.decay = 0.003 + Math.random() * 0.004;
+            p.size = Math.random() * 12 + 6;
+            particles.push(p);
+        }
+
+        // Main Animation loop
+        let lastFrameTime = performance.now();
+        function animateLoop() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // 1. Draw and drift ambient background stars
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                s.x += Math.cos(s.direction) * s.speed;
+                s.y += Math.sin(s.direction) * s.speed;
+                s.opacity += Math.sin(performance.now() * 0.001 + i) * 0.005;
+                
+                // Keep inside screen bounds
+                if (s.x < 0) s.x = width;
+                if (s.x > width) s.x = 0;
+                if (s.y < 0) s.y = height;
+                if (s.y > height) s.y = 0;
+
+                ctx.save();
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.1, Math.min(1, s.opacity))})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 2. Spawn gentle hearts organically
+            if (Math.random() < 0.04) {
+                spawnBottomHeart();
+            }
+
+            // 3. Spawns for active grand finale effects
+            if (triggerFinaleEffects) {
+                if (Math.random() < 0.08) {
+                    triggerFirework(Math.random() * width, Math.random() * height * 0.6);
+                }
+                // Falling continuous confetti
+                if (Math.random() < 0.25) {
+                    const cp = new Particle(Math.random() * width, -10, 'confetti');
+                    cp.speedY = Math.random() * 3 + 2;
+                    cp.speedX = Math.random() * 2 - 1;
+                    cp.gravity = 0.02;
+                    cp.size = Math.random() * 8 + 6;
+                    cp.decay = 0.005;
+                    particles.push(cp);
+                }
+            }
+
+            // 4. Draw & update interactive particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0 || p.y > height + 50) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateLoop);
+        }
+
+        window.onload = function() {
+            animateLoop();
+        };
+    </script>
+
+
+    <!-- USER EXPERIENCE, TYPING, SCROLL AND DYNAMIC TRIGGERS -->
+    <script>
+        const splashScreen = document.getElementById('splash-screen');
+        const splashTitle = document.getElementById('splash-title');
+        const loaderBar = document.getElementById('loader-bar');
+        const beginContainer = document.getElementById('begin-container');
+        const beginBtn = document.getElementById('begin-btn');
+        const mainContent = document.getElementById('main-content');
+        const controlPanel = document.getElementById('control-panel');
+        const musicBtn = document.getElementById('music-btn');
+        const musicText = document.getElementById('music-text');
+        const audioToast = document.getElementById('audio-toast');
+        const sparkleBurstBtn = document.getElementById('sparkle-burst');
+        const giftSparkBtn = document.getElementById('gift-spark-btn');
+
+        // Dynamic typing utility
+        function typeText(element, text, speed = 80, callback = null) {
+            let index = 0;
+            element.textContent = "";
+            element.classList.add('typing-cursor');
+            
+            function typeNext() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(typeNext, speed);
+                } else {
+                    element.classList.remove('typing-cursor');
+                    if (callback) callback();
+                }
+            }
+            typeNext();
+        }
+
+        // Initialize Splash Sequencer
+        setTimeout(() => {
+            // Fill loader bar elegantly
+            loaderBar.style.width = '100%';
+            
+            typeText(splashTitle, "A Special Message For My Best Friend ❤️", 65, () => {
+                // Show Begin button after typing finishes
+                beginContainer.style.opacity = '1';
+                beginContainer.style.transform = 'scale(1) translateY(0)';
+                beginContainer.style.pointerEvents = 'auto';
+            });
+        }, 1000);
+
+        // Click Begin Journey
+        beginBtn.addEventListener('click', () => {
+            // Trigger music system immediately (due to audio browser interaction rules)
+            music.start();
+            musicText.textContent = "Magic Music: On";
+            
+            // Fire off a sparkling audio greeting
+            music.sparkleBurst();
+
+            // Fade Splash Screen Out with magical particles
+            splashScreen.style.opacity = '0';
+            splashScreen.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+            }, 1500);
+
+            // Display main app
+            mainContent.classList.remove('opacity-0', 'blur-md');
+            
+            // Show HUD controllers
+            setTimeout(() => {
+                controlPanel.style.opacity = '1';
+                controlPanel.style.transform = 'translateY(0)';
+            }, 1000);
+
+            // Trigger visual sparkle explosion on user's landing
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    triggerFirework(window.innerWidth / 2 + (Math.random() * 200 - 100), window.innerHeight / 2 + (Math.random() * 200 - 100));
+                }, i * 300);
+            }
+        });
+
+        // Background Music HUD Toggles
+        musicBtn.addEventListener('click', () => {
+            if (music.playing) {
+                music.stop();
+                musicText.textContent = "Magic Music: Off";
+                musicBtn.querySelector('.animate-ping').classList.add('hidden');
+            } else {
+                music.start();
+                musicText.textContent = "Magic Music: On";
+                musicBtn.querySelector('.animate-ping').classList.remove('hidden');
+                music.sparkleBurst();
+            }
+        });
+
+        sparkleBurstBtn.addEventListener('click', () => {
+            music.sparkleBurst();
+            for (let i = 0; i < 4; i++) {
+                triggerFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7);
+            }
+        });
+
+        giftSparkBtn.addEventListener('click', () => {
+            music.sparkleBurst();
+            triggerFirework(window.innerWidth / 2, window.innerHeight * 0.4);
+        });
+
+        // 3D Card Hover Tilt Dynamics
+        const tiltCards = document.querySelectorAll('[data-tilt]');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const xc = rect.width / 2;
+                const yc = rect.height / 2;
+                const angleX = (yc - y) / 10; // sensitivity
+                const angleY = (x - xc) / 10;
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.03)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        });
+
+        // Section Scroll Nav helper
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                // Sparkling audio cues on scroll trigger
+                if (music.playing) {
+                    music.playSparkleNote(72, 0.04);
+                }
+            }
+        }
+
+        // Stats Intersection Observer Countup triggering
+        const statsSection = document.querySelector('#stat-reasons').parentElement.parentElement.parentElement;
+        const statsElements = [
+            { id: 'stat-reasons', target: 1000, suffix: '+' },
+            { id: 'stat-laughs', target: 9999, suffix: '', ultimate: 'Infinite 😂' },
+            { id: 'stat-convos', target: 4500, suffix: '', ultimate: 'Countless ☕' },
+            { id: 'stat-memories', target: 880, suffix: '', ultimate: 'Unlimited ✨' },
+            { id: 'stat-trust', target: 100, suffix: '%' }
+        ];
+
+        let statsTriggered = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsTriggered) {
+                    statsTriggered = true;
+                    statsElements.forEach(stat => {
+                        const el = document.getElementById(stat.id);
+                        let start = 0;
+                        const duration = 2000; // ms
+                        const stepTime = 30;
+                        const totalSteps = duration / stepTime;
+                        const increment = stat.target / totalSteps;
+
+                        const timer = setInterval(() => {
+                            start += increment;
+                            if (start >= stat.target) {
+                                clearInterval(timer);
+                                el.textContent = stat.ultimate ? stat.ultimate : Math.floor(stat.target) + stat.suffix;
+                            } else {
+                                el.textContent = Math.floor(start) + stat.suffix;
+                            }
+                        }, stepTime);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        statsObserver.observe(statsSection);
+
+        // Promises Scroll Reveal Observer
+        const promiseSection = document.getElementById('promise-line-1').parentElement;
+        const promiseLines = [
+            'promise-line-1',
+            'promise-line-2',
+            'promise-line-3',
+            'promise-line-4',
+            'promise-line-5'
+        ];
+
+        let promiseTriggered = false;
+        const promiseObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !promiseTriggered) {
+                    promiseTriggered = true;
+                    promiseLines.forEach((lineId, index) => {
+                        setTimeout(() => {
+                            const el = document.getElementById(lineId);
+                            el.style.opacity = '1';
+                            el.style.transform = 'translateX(0)';
+                            if (music.playing) {
+                                music.playSparkleNote(60 + (index * 4), 0.05);
+                            }
+                        }, index * 1000);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        promiseObserver.observe(promiseSection);
+    </script>
+
+
+    <!-- THE GRAND FINALE SEQUENCER -->
+    <script>
+        const finaleManualTrigger = document.getElementById('finale-manual-trigger');
+        const finaleScreen = document.getElementById('finale-screen');
+        const finaleText = document.getElementById('finale-text');
+        const finalRevealBlock = document.getElementById('final-reveal-block');
+        const replayBtn = document.getElementById('replay-btn');
+        const backToMainBtn = document.getElementById('back-to-main-btn');
+        const finaleBurstJoyBtn = document.getElementById('finale-burst-joy');
+
+        const cinematicMessages = [
+            "We have shared stories, tears, and beautiful dreams.",
+            "Through life's sunny horizons and heavy storms...",
+            "Among all the beautiful people I've met in life...",
+            "...you became one of my greatest blessings. ✨",
+            "Thank you for being my absolute best friend."
+        ];
+
+        let cinematicIndex = 0;
+        let finalDisplayLock = false;
+
+        function runCinematicShow() {
+            if (finalDisplayLock) return;
+            finalDisplayLock = true;
+
+            // Trigger grand particles state
+            triggerFinaleEffects = true;
+            
+            // Mute body scrolling
+            document.body.classList.add('no-scroll');
+
+            // Fade in Finale Modal
+            finaleScreen.classList.remove('hidden');
+            setTimeout(() => {
+                finaleScreen.classList.remove('opacity-0');
+            }, 100);
+
+            // Double the music speed/emotional layer dynamics
+            if (music.playing) {
+                music.tempo = 2500; // speed up progression slightly
+                music.sparkleBurst();
+            }
+
+            // Sequential cinematic subtitle displayer
+            function displayNextMessage() {
+                if (cinematicIndex < cinematicMessages.length) {
+                    finaleText.style.opacity = '0';
+                    setTimeout(() => {
+                        // Type next piece of text
+                        typeText(finaleText, cinematicMessages[cinematicIndex], 60, () => {
+                            setTimeout(() => {
+                                // Fade out and prepare next
+                                finaleText.style.opacity = '0';
+                                cinematicIndex++;
+                                setTimeout(displayNextMessage, 1000);
+                            }, 2500); // stay visible duration
+                        });
+                        finaleText.style.opacity = '1';
+                    }, 800);
+                } else {
+                    // All messages displayed - Reveal Grand Ultimate Card
+                    finaleText.classList.add('hidden');
+                    finalRevealBlock.classList.remove('opacity-0', 'scale-90', 'translate-y-6');
+                    finalRevealBlock.classList.add('scale-100', 'translate-y-0');
+                    
+                    // Fire massive initial fireworks bursts
+                    for (let i = 0; i < 15; i++) {
+                        setTimeout(() => {
+                            triggerFirework(
+                                Math.random() * window.innerWidth, 
+                                Math.random() * window.innerHeight * 0.7
+                            );
+                        }, i * 350);
+                    }
+                }
+            }
+
+            displayNextMessage();
+        }
+
+        // Trigger on Scroll to bottom of page
+        let scrollTriggered = false;
+        window.addEventListener('scroll', () => {
+            const documentHeight = document.documentElement.scrollHeight;
+            const viewportHeight = window.innerHeight;
+            const currentScroll = window.scrollY;
+
+            // Trigger when reaching 95% of scrollable page
+            if ((currentScroll + viewportHeight) >= (documentHeight - 120) && !scrollTriggered) {
+                scrollTriggered = true;
+                runCinematicShow();
+            }
+        });
+
+        // Trigger on Button Click fallback
+        finaleManualTrigger.addEventListener('click', () => {
+            scrollTriggered = true;
+            runCinematicShow();
+        });
+
+        // Replay Button interaction
+        replayBtn.addEventListener('click', () => {
+            // Reset everything
+            triggerFinaleEffects = false;
+            finalDisplayLock = false;
+            cinematicIndex = 0;
+            scrollTriggered = false;
+            
+            // Revert layout styles
+            finaleText.classList.remove('hidden');
+            finaleText.textContent = "";
+            finalRevealBlock.classList.add('opacity-0', 'scale-90', 'translate-y-6');
+            
+            // Hide Finale container
+            finaleScreen.classList.add('opacity-0');
+            setTimeout(() => {
+                finaleScreen.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+                // Scroll back to hero
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 1000);
+        });
+
+        // Back to Main Page Button interaction
+        backToMainBtn.addEventListener('click', () => {
+            // Reset cinematic states but keep original scroll position context
+            triggerFinaleEffects = false;
+            finalDisplayLock = false;
+            cinematicIndex = 0;
+            scrollTriggered = false;
+            
+            // Revert layout styles
+            finaleText.classList.remove('hidden');
+            finaleText.textContent = "";
+            finalRevealBlock.classList.add('opacity-0', 'scale-90', 'translate-y-6');
+            
+            // Hide Finale container
+            finaleScreen.classList.add('opacity-0');
+            setTimeout(() => {
+                finaleScreen.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+                // Offset scroll position slightly upwards so it doesn't immediately auto-trigger on scroll again
+                const currentPos = window.scrollY;
+                window.scrollTo({ top: Math.max(0, currentPos - 200), behavior: 'smooth' });
+            }, 1000);
+        });
+
+        // HUD Manual Burst Sparks in Finale
+        finaleBurstJoyBtn.addEventListener('click', () => {
+            music.sparkleBurst();
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    triggerFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7);
+                }, i * 150);
+            }
+        });
+    </script>
+</body>
+</html>
